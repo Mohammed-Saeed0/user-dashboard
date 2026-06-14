@@ -232,8 +232,20 @@
           <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
         </defs>
       </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
+      <h1>Hello, {{ title }}</h1>
+      <p>this is my first angular app</p>
+      <p>Welcome {{ userName }}</p>
+      <img [src]="imageUrl" alt="none" width="200">
+      <button (click)="changeName()">Change name</button>
+      <h1>Hello, {{ (adminName) }}</h1>;
+      <input type="text" [(ngModel)] = "adminName">
+      <!-- <app-user-card *ngFor="let user of users" [user]="user"></app-user-card> -->
+       <app-user-card
+      *ngFor="let user of users"
+      [user] = "user"
+      (delete)="deleteUser($event)"
+       ></app-user-card>
+
     </div>
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
@@ -341,4 +353,4 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
-<router-outlet />
+<!-- <router-outlet /> -->
